@@ -1,8 +1,35 @@
 * Welcome to the Nuclei wiki!
 
+* Configure your API key
+* Method 1: Using CLI (Recommended)
+* nuclei -auth
 
-* Authentication Bypass
-* Identify weak authentication mechanisms.
+* # Enter your API key when prompted
+
+* Method 2: Environment Variable
+* export PDCP_API_KEY=your_api_key_here
+
+* Usage Examples
+* Finding Sensitive Information Leaks:
+
+* nuclei -list targets.txt -ai "Find admin_api_key in response"
+* Detecting Debug Information:
+
+* nuclei -list targets.txt -ai "Detect exposed stack traces in error messages"
+* Discovering Admin Interfaces:
+
+* nuclei -list targets.txt -ai "Find admin login endpoints"
+* Identifying Exposed Secrets:
+
+* nuclei -list urls.txt -ai "Detect secrets in response"
+* Extract Page Titles:
+
+* nuclei -list targets.txt -ai "Extract page titles"
+
+
+
+ Authentication Bypass
+ Identify weak authentication mechanisms.
 
 * nuclei -target "TARGET" -ai "Identify login pages vulnerable to authentication bypass."
 * nuclei -target "TARGET" -ai "Identify improperly configured OAuth authentication mechanisms."
@@ -11,19 +38,19 @@
 * nuclei -target "TARGET" -ai "Identify authentication bypass vulnerabilities due to weak JWT token implementations."
 * nuclei -target "TARGET" -ai "Identify login pages vulnerable to authentication bypass."
 
-* Broken Access Control
+Broken Access Control
 * Check for improper access control that allows unauthorized actions.
 
 * nuclei -target "TARGET" -ai "Identify cases where unauthorized users can access privileged resources by modifying URLs."
 * nuclei -target "TARGET" -ai "Scan for access control vulnerabilities that allow unauthorized access."
 * nuclei -target "TARGET" -ai "Detect improper user authorization and privilege escalation vulnerabilities."
 
-* Command Injection
+Command Injection
 * Find vulnerabilities where commands can be injected through user input.
 
 * nuclei -target "TARGET" -ai "Identify user input fields allowing shell command execution."
 
-* Directory Traversal
+Directory Traversal
 * Detect path traversal vulnerabilities.
 
 * nuclei -target "TARGET" -ai "Check for traversal vulnerabilities allowing PHP file inclusion."
@@ -33,14 +60,14 @@
 * nuclei -target "TARGET" -ai "Detect sensitive files exposed via traversal attacks."
 
 
-* File Inclusion (LFI/RFI)
+File Inclusion (LFI/RFI)
 * Identify Local and Remote File Inclusion vulnerabilities.
 
 * nuclei -target "TARGET" -ai "Check for Local and Remote File Inclusion vulnerabilities in file upload and inclusion mechanisms."\
 
 
 
-* Hardcoded Credentials
+Hardcoded Credentials
 * Hardcoded credentials refer to sensitive authentication data such as usernames, passwords, API keys, or tokens that are directly embedded in source code. Attackers can easily extract these credentials from repositories, config files, or application binaries, leading to unauthorized access and security breaches
 
 * nuclei -target "TARGET" -ai "Scan js files and search for endpoints that includes parameters"
@@ -52,28 +79,28 @@
 * nuclei -target "TARGET" -ai "Identify hardcoded database usernames and passwords in backend source code."
 * nuclei -target "TARGET" -ai "Scan for exposed API keys in source code, configuration files, and logs."
 
-* HTTP Request Smuggling
+HTTP Request Smuggling
 * Find vulnerabilities in HTTP request parsing that allow header manipulation.
 
 
 * nuclei -target "TARGET" -ai "Find HTTP request smuggling vulnerabilities by testing different content-length and transfer encoding headers."
 
-* Insecure Direct Object References (IDOR)
+Insecure Direct Object References (IDOR)
 * Identify direct object reference issues leading to unauthorized data access.
 
 * nuclei -target "TARGET" -ai "Detect insecure direct object references exposing unauthorized data."
 
-* JWT Token Vulnerabilities
+JWT Token Vulnerabilities
 * Detect weak implementations of JSON Web Tokens.
 
 * nuclei -target "TARGET" -ai "Check for weak JWT implementations and misconfigurations."
 
-* Race Condition
+Race Condition
 * Detect vulnerabilities related to race conditions in web applications.
 
 * nuclei -target "TARGET" -ai "Identify vulnerabilities where multiple parallel processes can manipulate shared resources."
 
-* Remote Code Execution (RCE)
+Remote Code Execution (RCE)
 * Identify remote command execution weaknesses.
 
 * nuclei -target "TARGET" -ai "Scan for insecure file upload mechanisms that allow RCE."
@@ -82,7 +109,7 @@
 * nuclei -target "TARGET" -ai "Identify potential command injection vulnerabilities in input fields."
 * nuclei -target "TARGET" -ai "Find potential remote command execution in input fields."
 
-* Security Misconfiguration
+Security Misconfiguration
 * Identify security misconfigurations in web applications and servers.
 
 * nuclei -target "TARGET" -ai "Identify outdated or vulnerable software, including web servers, frameworks, and third-party libraries, by checking for known CVEs, deprecated versions, and security misconfigurations."
@@ -94,7 +121,7 @@
 * nuclei -target "TARGET" -ai "Scan for default credentials, exposed directories, and insecure headers."
 
 
-* Server-Side Request Forgery (SSRF)
+Server-Side Request Forgery (SSRF)
 * Detect SSRF vulnerabilities and insecure remote requests
 
 * nuclei -target "TARGET" -ai "Scan for SSRF vulnerabilities enabled due to misconfigured proxy servers."
@@ -104,7 +131,7 @@
 * nuclei -target "TARGET" -ai "Find SSRF vulnerabilities allowing remote server requests."
 
 
-* SQL Injection
+SQL Injection
 * Find vulnerabilities related to SQL queries and database leaks.
 
 * nuclei -target "TARGET" -ai "Fuzz all parameters with sql injection detection payloads for mysql, mssql, postgresql, etc Use time base detection payloads"
@@ -116,12 +143,12 @@
 * nuclei -target "TARGET" -ai "Use time-based techniques to find blind SQL injection."
 
 
-* XML External Entity (XXE)
+XML External Entity (XXE)
 * Detect XML External Entity (XXE) vulnerabilities.
 
 * nuclei -target "TARGET" -ai "Identify XML External Entity attacks in web applications accepting XML input."
 
-* XSS (Cross-Site Scripting)
+XSS (Cross-Site Scripting)
 * Detect JavaScript injection vulnerabilities.
 
 *  nuclei -target "TARGET" -ai "Scan for XSS vulnerabilities inside inline event handlers such as onmouseover, onclick."
